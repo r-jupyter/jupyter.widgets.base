@@ -9,9 +9,9 @@ in R, in the xeus-r kernel: the R6 classes `Widget`, `DOMWidget`,
 `Layout` and `Style` (`R/`), widget factories, and `mime_bundle()`
 methods that display widgets.
 
-Related packages: [jupyter.widgets.generate](https://github.com/tadascience/jupyter.widgets.generate)
+Related packages: [jupyter.widgets.generate](https://github.com/r-jupyter/jupyter.widgets.generate)
 generates control classes from the widget model specification;
-[jupyter.widgets.controls](https://github.com/tadascience/jupyter.widgets.controls)
+[jupyter.widgets.controls](https://github.com/r-jupyter/jupyter.widgets.controls)
 holds them and builds on the classes here.
 
 ## Build and check
@@ -40,7 +40,7 @@ with new behaviour.
 hera is the R package of the [xeus-r](https://github.com/jupyter-xeus/xeus-r)
 kernel. It is not on CRAN. CI installs it with
 `github::jupyter-xeus/xeus-r/hera`; this changes when hera moves to
-[tadascience/hera](https://github.com/tadascience/hera)
+[r-jupyter/hera](https://github.com/r-jupyter/hera)
 (jupyter-xeus/xeus-r#314).
 
 - Use the kernel only through hera's API. Today: `CommManager`,
