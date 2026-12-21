@@ -22,7 +22,8 @@ devtools::check()
 ```
 
 Edit `README.Rmd`, then knit `README.md`. CI runs R CMD check on
-Linux, macOS and Windows (`.github/workflows/R-CMD-check.yaml`).
+Linux and Windows, macOS on `main` only, and R 4.5.0, the minimum
+(`.github/workflows/R-CMD-check.yaml`).
 
 There are no automated tests yet. Add testthat (3rd edition) tests
 with new behaviour.
@@ -38,12 +39,13 @@ with new behaviour.
 ## Dependency on hera and xeus-r
 
 hera is the R package of the [xeus-r](https://github.com/jupyter-xeus/xeus-r)
-kernel. It is not on CRAN. CI installs it with
-`github::r-jupyter/hera`, from
+kernel. This package needs hera 1.0.0 or later, the first release for
+xeus-r 1.0.0: CRAN's hera 0.1.1 is an older, incompatible version. Until
+hera 1.0.0 is on CRAN, `Remotes` installs it from
 [r-jupyter/hera](https://github.com/r-jupyter/hera).
 
 - Use the kernel only through hera's API. Today: `CommManager`,
-  `mime_bundle()`, `mime_types()`, `is_xeusr()`. hera's next API adds
-  `new_comm()` and `register_comm_target()`; prefer them once released.
+  `mime_bundle()`, `mime_types()`, `is_xeusr()`. hera 1.0.0 also has
+  `comm_new()` and `comm_register_target()`; prefer them.
 - The package must load outside a kernel. Guard kernel-only setup with
   `is_xeusr()`.
